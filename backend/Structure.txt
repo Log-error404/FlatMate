@@ -1,0 +1,8 @@
+Folder	                  Responsibility
+routes                 	  Defines API endpoints
+controllers	          Handles incoming API requests
+schemas	Validates         request and response data
+services	          Contains business logic
+middleware	          Handles authentication and request processing
+utils	                  Reusable helper functions
+core	                  Application configuration and security
