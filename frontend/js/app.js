@@ -8,7 +8,7 @@ let w='';for(let r=0;r<6;r++)for(let c=0;c<3;c++)w+=`<rect x="${122+c*22}" y="${
 const building=du(svg('0 0 300 200',`<ellipse cx="150" cy="186" rx="140" ry="11" fill="#E9E4FF"/><rect x="42" y="112" width="62" height="74" fill="#F3C9D8"/><rect x="100" y="142" width="72" height="44" fill="#F6C34A"/><rect x="112" y="30" width="86" height="156" rx="4" fill="#B9AEF5"/><rect x="134" y="14" width="42" height="22" rx="4" fill="#9C8DF0"/>${w}<circle cx="30" cy="124" r="24" fill="#6CBF5E"/><rect x="28" y="138" width="5" height="48" fill="#8a5a3c"/><circle cx="244" cy="116" r="28" fill="#5DB35A"/><rect x="241" y="130" width="5" height="56" fill="#8a5a3c"/>`));
 const ph=(r,x)=>`<g transform="rotate(${r} ${x} 100)"><rect x="${x-38}" y="30" width="76" height="140" rx="14" fill="#fff" stroke="#4B3FC0" stroke-width="7"/><rect x="${x-24}" y="52" width="48" height="9" rx="4" fill="#E6E0FF"/><rect x="${x-24}" y="70" width="38" height="9" rx="4" fill="#E6E0FF"/><rect x="${x-24}" y="88" width="48" height="9" rx="4" fill="#E6E0FF"/></g>`;
 const phones=du(svg('0 0 260 200',`${ph(-12,70)}${ph(12,190)}<path d="M108 108q22-16 44 0M108 108l8-6M108 108l8 7" stroke="#EF6A55" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="130" cy="32" r="18" fill="#22C55E"/><path d="M121 32l7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`));
-const qr=(()=>{let m='';const f=(x,y)=>`<rect x="${x}" y="${y}" width="42" height="42" fill="${D}"/><rect x="${x+6}" y="${y+6}" width="30" height="30" fill="#fff"/><rect x="${x+12}" y="${y+12}" width="18" height="18" fill="${D}"/>`;for(let r=0;r<21;r++)for(let c=0;c<21;c++){if((r<8&&c<8)||(r<8&&c>12)||(r>12&&c<8))continue;if((r*7+c*13+r*c)%3==0)m+=`<rect x="${37+c*6}" y="${37+r*6}" width="6" height="6" fill="${D}"/>`}return du(svg('0 0 200 200',`<rect width="200" height="200" fill="#fff"/>${f(37,37)}${f(121,37)}${f(37,121)}${m}<path d="M12 42V12h30M158 12h30v30M188 158v30h-30M42 188H12v-30" stroke="${P}" stroke-width="9" fill="none" stroke-linecap="round"/>`))})();
+const qr=(()=>{let m='';const f=(x,y)=>`<rect x="${x}" y="${y}" width="42" height="42" fill="${D}"/><rect x="${x+6}" y="${y+6}" width="30" height="30" fill="#fff"/><rect x="${x+12}" y="${y+12}" width="18" height="18" fill="${D}"/>`;for(let r=0;r<21;r++)for(let c=0;c<21;c++){if((r<8&&c<8)||(r<8&&c>12)||(r>12&&c<8))continue;if((r*7+c*13+r*c)%3==0)m+=`<rect x="${37+c*6}" y="${37+r*6}" width="6" height="6" fill="${D}"`}return du(svg('0 0 200 200',`<rect width="200" height="200" fill="#fff"/>${f(37,37)}${f(121,37)}${f(37,121)}${m}<path d="M12 42V12h30M158 12h30v30M188 158v30h-30M42 188H12v-30" stroke="${P}" stroke-width="9" fill="none" stroke-linecap="round"/>`))})();
 const logo=du(svg('0 0 96 96',`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A7DF0"/><stop offset="1" stop-color="#5B3FD6"/></linearGradient></defs><rect width="96" height="96" rx="26" fill="url(#g)"/><path d="M48 22L20 46V74H40V54H56V74H76V46Z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>`));
 const ln=(p,c='#6B6B80')=>du(svg('0 0 24 24',`<g fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${p}</g>`));
 const lt=(l,bg,c)=>du(svg('0 0 96 96',`<circle cx="48" cy="48" r="48" fill="${bg}"/><text x="48" y="64" font-size="46" font-weight="700" text-anchor="middle" fill="${c}" font-family="sans-serif">${l}</text>`));
@@ -53,6 +53,7 @@ root.addEventListener('mouseenter',()=>paused=true);root.addEventListener('mouse
 dots.forEach((d,j)=>d.addEventListener('click',()=>{go(j);start()}));
 root.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 go(0);start();return{stop,restart:start}}
+
 function initCar(){CAR.forEach(c=>c.stop());CAR=[];document.querySelectorAll('.car').forEach(r=>CAR.push(carousel(r,+r.dataset.auto||0)))}
 document.addEventListener('visibilitychange',()=>CAR.forEach(c=>c.restart()));
 const OBS=()=>[[IMG.ob1,'Shared expenses.<br><span class="lav">Sorted.</span>','Add, split, settle and keep track together.'],[IMG.split,'Split bills.<br><span class="lav">Stay fair.</span>','Divide expenses easily with your flatmates.'],[IMG.ob3,'Clear dues.<br><span class="lav">Stay happy.</span>','Track balances and settle payments effortlessly.']];
@@ -76,7 +77,7 @@ document.addEventListener('click',e=>{if(e.target.type==='date'){try{e.target.sh
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 const S={scr:'splash',stack:[],cat:'All',q:'',tab:'Summary',read:0,sel:[1,1,1,0],mode:'equal',cu:{},tx:0,draft:null,
 flats:[['Sunrise Flat',4],['Green Valley Flat',3],['City View Flat',5]],
-ex:SEED()};
+ex:[]};
 const ico=Object.fromEntries(Object.entries({Groceries:'basket',Electricity:'bolt','Wi-Fi':'wifi',Rent:'bld',Water:'water',Travel:'travel',Food:'food',Other:'doc'}).map(([k,v])=>[k,`<img src="${IMG[v]}" alt="" style="width:36px;height:36px;vertical-align:middle">`]));
 const people=['Siddharth (You)','Rahul','Aman','Vishal'];
 const illo=`<img class="float" src="${IMG.hero}" alt="" style="width:48%;max-width:210px">`;
@@ -98,6 +99,7 @@ reg:()=>`<main style="padding-top:30px"><div class="brand" style="margin-bottom:
 <label class="fld"><span class="fi">${LOCK}</span><input id="pw2" type="password" placeholder="Confirm Password" aria-label="Confirm Password" autocomplete="new-password"><button type="button" class="eye" data-act="eye" data-t="pw2" aria-label="Show password">${EYE}</button></label>
 <div class="err" id="er" style="margin-top:2px"></div><button class="btn" data-act="reg" style="margin-top:4px">Sign Up</button>
 <p class="sub" style="text-align:center;margin-top:22px">Already have an account? <b class="lav" data-go="login" style="cursor:pointer">Log In</b></p></main>`,
+
 home:()=>{const t=S.ex.reduce((a,e)=>a+e[2],0),{tx}=calc(),owe=tx.filter(x=>x.f===0).reduce((a,x)=>a+x.a,0),owed=tx.filter(x=>x.t===0).reduce((a,x)=>a+x.a,0),r0=tx.find(x=>x.f===0),nw=new Date(),M=iso(nw).slice(0,7),me=S.ex.filter(e=>e[5].startsWith(M)),mt=me.reduce((a,e)=>a+e[2],0),byP=PPL.map(p=>me.filter(e=>e[3]===p).reduce((a,e)=>a+e[2],0)),cats={};me.forEach(e=>cats[e[1]]=(cats[e[1]]||0)+e[2]);const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]),dim=new Date(nw.getFullYear(),nw.getMonth()+1,0).getDate(),days=Array.from({length:dim},(_,i)=>me.filter(e=>+e[5].slice(8)===i+1).reduce((a,e)=>a+e[2],0)),mx=Math.max(1,...days),pm=Math.max(1,...byP),bud=+ld('fm_budget')||0;
 return`<main><header class="hd"><div><div class="brand"><img src="${IMG.logo}" alt="">FlatMate</div><div class="sub" style="font-size:10px">Roommates together. Expenses sorted.</div></div><div style="display:flex;align-items:center;gap:2px"><button class="ib" data-go="alerts" aria-label="Notifications">${BELL}${S.read?'':'<i class="nd"></i>'}</button><button class="av" data-go="more" aria-label="Profile">S</button></div></header>
 <section class="hc"><div class="car" data-auto="5000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Highlights"><div class="trk">${BAN().map((x,k)=>`<div class="sl hcs" role="link" data-go="${x[3]}" aria-label="Slide ${k+1} of 3"><div><b>${x[1]}</b><span>${x[2]}</span></div><img src="${x[0]}" alt=""></div>`).join('')}</div></div><div class="dots">${dts()}</div></section>
@@ -113,7 +115,7 @@ return`<main><header class="hd"><div><div class="brand"><img src="${IMG.logo}" a
 flats:()=>`<main><h1>My Flats</h1><input class="in" id="q" placeholder="🔍 Search flats" value="${S.q}" aria-label="Search flats">${S.flats.filter(f=>f[0].toLowerCase().includes(S.q.toLowerCase())).map(f=>`<div class="card"><span>🏢 <b>${f[0]}</b><div class="sub">${f[1]} Flatmates</div></span><span data-go="mates" style="cursor:pointer">⋮</span></div>`).join('')||'<p class="sub" style="text-align:center">No flats found.</p>'}<button class="btn" data-go="newflat">＋ Create New Flat</button></main>`,
 newflat:()=>bk('Create New Flat',`<div style="position:relative;display:grid;place-items:center;height:220px;margin-bottom:8px"><i class="blob" style="width:200px;height:200px;background:#E6E0FF"></i><img src="${IMG.building}" alt="" style="position:relative;height:195px;filter:drop-shadow(0 10px 14px #7568e855)"></div><input class="in" id="fn" placeholder="Flat Name"><input class="in" placeholder="Address (optional)"><div class="err" id="er"></div><button class="btn" data-act="flat">Create Flat</button>`),
 mates:()=>bk('Flatmates',`<section class="hb" style="aspect-ratio:16/9"><img src="${IMG.banner}" alt=""><div class="hbt"><b style="font-size:17px">Sunrise Flat</b><span style="margin:2px 0 0">4 flatmates, one happy home</span></div></section><p class="sub">Sunrise Flat · 4 Members</p>${people.map((p,i)=>`<div class="card" style="gap:10px"><span style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><img src="${IMG['l'+p[0]]}" alt="" style="width:34px;flex:none"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p}</span></span>${i?'':'<span class="badge">Admin</span>'}</div>`).join('')}<button class="btn" data-act="addmate">＋ Add Flatmate</button>`),
-add:()=>bk('Add Expense',`<div style="text-align:center"><img src="${IMG.addico}" alt="" style="width:84px"></div><input class="in" id="en" placeholder="Expense Name"><input class="in" id="ea" type="number" placeholder="Amount (₹)"><label class="fld" style="min-height:46px;margin-bottom:10px"><span class="fi">${CAL}</span><input id="ed" type="date" value="${iso(new Date())}" aria-label="Select Date" required></label><select class="in" id="ec">${Object.keys(ico).map(c=>`<option>${c}</option>`).join('')}</select><select class="in" id="ep"><option>You</option><option>Rahul</option><option>Aman</option><option>Vishal</option></select><div class="err" id="er"></div><button class="btn" data-act="next">Next: Split Bill →</button>`),
+add:()=>bk('Add Expense',`<div style="text-align:center"><img src="${IMG.addico}" alt="" style="width:84px"></div><input class="in" id="en" placeholder="Expense Name"><input class="in" id="ea" type="number" placeholder="Amount (₹)"><label class="fld" style="min-height:46px;margin-bottom:10px"><span class="fi">${CAL}</span><input id="ed" type="date" value="${iso(new Date())}" aria-label="Select Date" required></label><select class="in" id="ec">${Object.keys(ico).map(c=>`<option>${c}</option>`).join('')}</select><select class="in" id="ep"><option>You</option></select><div class="sub">Currently, expenses can only be recorded as paid by your account. Flatmate payer mapping will be added with the members API.</div><div class="err" id="er"></div><button class="btn" data-act="next">Next: Split Bill →</button>`),
 split:()=>{const d=S.draft,n=S.sel.filter(Boolean).length;return bk('Split Expense',`<div style="text-align:center"><img src="${IMG.split}" alt="" style="width:50%;max-width:170px"></div><div class="card"><b>${ico[d.c]} ${d.n}</b><b>${rs(d.a)}</b></div>${people.map((p,i)=>`<label class="card"><span><input type="checkbox" data-sel="${i}" ${S.sel[i]?'checked':''}> ${p}</span>${S.mode==='custom'?`<input class="in" style="width:84px;margin:0" type="number" data-cu="${i}" value="${S.cu[i]||''}" aria-label="Share">`:`<b>${S.sel[i]&&n?rs((d.a/n).toFixed(2)):''}</b>`}</label>`).join('')}<b>Split Type</b><div class="tog" style="margin-top:6px"><button class="${S.mode==='equal'?'on':''}" data-act="eq">Equal Split</button><button class="${S.mode==='custom'?'on':''}" data-act="cust">Custom</button></div><div class="sub">Preview only. Final split comes from the backend.</div><div class="err" id="er"></div><button class="btn" data-act="save">Save Expense</button>`)},
 settle:()=>bk('Settle Up',`<div class="tog"><button data-go="balances">Summary</button><button class="on">Settle Up</button></div><div style="text-align:center"><img class="float" src="${IMG.phones}" alt="" style="width:75%;max-width:240px"></div><h1 style="text-align:center">Clear dues with<br>fewer payments.</h1>${calc().tx.map(x=>`<div class="card"><span>${nm(x.f)} → ${nm(x.t)}<div class="sub">Suggested (preview)</div></span><b>${rs(x.a)}</b>${x.f===0?'<button class="btn" style="width:auto;padding:0 16px;margin:0;min-height:38px" data-go="status">Pay</button>':''}</div>`).join('')||'<p class="sub" style="text-align:center">All settled. No drama!</p>'}<p class="sub">Real settlement suggestions come from the backend algorithm.</p>`),
 status:()=>bk('Payment Status',`<div class="card" style="display:block;text-align:center"><div style="font-size:40px">⏳</div><b>Pending</b><p class="sub">Opening a UPI app does not confirm payment. Mark paid only after you complete it.</p></div><button class="btn" data-act="paid">I have paid</button><button class="in" data-go="home" style="margin-top:8px">Cancel</button>`),
@@ -121,6 +123,7 @@ balances:()=>{const {tx}=calc(),ow=tx.filter(x=>x.f===0),od=tx.filter(x=>x.t===0
 scan:()=>`<main><h1>Scan &amp; Pay</h1><div class="scanbox" style="border:0;padding:0"><img src="${IMG.qr}" alt="QR scanner area" style="width:100%;height:100%;object-fit:contain"></div><p class="sub" style="text-align:center">Scan any UPI QR code to make a payment</p><button class="btn" data-act="cam">Start Scanning</button><button class="in" style="margin-top:8px">🖼 Scan from Gallery</button><button class="in" data-go="status">✏️ Enter UPI ID / Number</button><div class="err" id="er" style="text-align:center"></div></main>`,
 history:()=>`<main><h1>Expense History</h1><div class="chips">${['All',...Object.keys(ico)].map(c=>`<button class="chip ${S.cat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div>${S.ex.filter(e=>S.cat==='All'||e[1]===S.cat).sort((a,b)=>b[5].localeCompare(a[5])).map(row).join('')||`<div style="text-align:center"><img src="${IMG.think}" alt="" style="width:120px"><p class="sub">No expenses here. Roommates, not accountants.</p></div>`}</main>`,
 alerts:()=>`<main><h1>Notifications</h1><div class="chips"><button class="chip on">All</button><button class="chip" data-act="read">Mark all read</button></div>${[['🔔','Payment Reminder','You owe ₹300 to Rahul.'],['🧾','New Expense','Rahul added "Groceries" (₹900).'],['✅','Settlement Update','Aman cleared ₹300.'],['🏠','Flat Update','Vishal joined Sunrise Flat.']].map(a=>`<div class="card"><span>${a[0]} <b>${a[1]}</b><div class="sub">${a[2]} · demo alert</div></span>${S.read?'':'<span style="color:var(--cor)">●</span>'}</div>`).join('')}</main>`,
+
 tx:()=>{const e=S.ex[S.tx]||S.ex[0];return bk('Transaction Details',`<div style="text-align:center;font-size:44px">${ico[e[1]]}</div><h1 style="text-align:center;margin:0">${e[0]}</h1><h1 style="text-align:center;margin-top:0">${rs(e[2])}</h1>${[['Paid by',e[3]],['Date',e[4]],['Split Type','Equal Split'],['Shared with',PPL.filter((_,i)=>e[6][i]>0).map(x=>x==='You'?'You':x).join(', ')],['Your Share',rs(Math.round(e[6][0]))]].map(r=>`<div class="card"><span class="sub">${r[0]}</span><b>${r[1]}</b></div>`).join('')}<button class="btn" data-go="history">View in History</button>`)},
 settings:()=>bk('Settings',`<b class="sub">Account</b>${it('👤 Edit Profile','›','profile')}${it('🔒 Change Password')}${it('🔗 Linked Accounts')}<b class="sub">Preferences</b>${it('🎨 Appearance',THL(),'appear')}${it('🌐 Language','English')}${it('🔔 Notifications','On','alerts')}${it('₹ Currency','INR')}<b class="sub">App</b>${it('❓ Help &amp; Support')}${it('ℹ️ About FlatMate','v1.0.0')}`),
 appear:()=>bk('Appearance',`<b>Theme</b><div class="sum" style="margin-top:8px">${[['light','☀️','Light'],['dark','🌙','Dark'],['system','💻','System']].map(x=>`<div data-act="theme" data-v="${x[0]}" style="text-align:center;cursor:pointer;${TH()===x[0]?'border:2px solid var(--lav);':''}">${x[1]}<b>${x[2]}</b></div>`).join('')}</div><b>Accent Color</b><div style="display:flex;gap:12px;margin:10px 0 16px">${['#7568E8','#3b82f6','#34b27b','#f59e42','#ee5a7a'].map(c=>`<button data-act="acc" data-v="${c}" aria-label="Accent ${c}" style="width:38px;height:38px;border-radius:50%;border:0;background:${c};cursor:pointer"></button>`).join('')}</div><div class="card"><span><b>Smooth Transitions</b><div class="sub">Enable page and UI animations</div></span><input type="checkbox" checked aria-label="Transitions"></div>`),
@@ -132,25 +135,73 @@ function bk(t,b){return`<main><button class="back" data-back aria-label="Back">�
 const it=(t,r='›',g='')=>`<div class="card" ${g?`data-go="${g}"`:''} style="cursor:pointer;min-height:48px"><span>${t}</span><span class="sub">${r}</span></div>`;
 const SIDE=()=>`<aside id="side"><b style="display:flex;align-items:center;gap:8px"><img src="${IMG.logo}" alt="" style="width:30px;border-radius:8px">FlatMate</b>${[['home','🏠','Dashboard'],['flats','🏢','My Flats'],['history','🧾','Expenses'],['balances','⚖️','Balances'],['alerts','🔔','Notifications'],['settings','⚙️','Settings'],['scan','▦','Scan &amp; Pay']].map(x=>`<button data-go="${x[0]}" class="${S.scr===x[0]?'on':''}">${x[1]} &nbsp;${x[2]}</button>`).join('')}</aside>`;
 const NAV=[['home',`<img src="${IMG.oh}" alt="">`,'Home'],['flats',`<img src="${IMG.ou}" alt="">`,'Groups'],['scan',QR,'Scan & Pay'],['alerts',`<img src="${IMG.ob}" alt="">`,'Alerts'],['history',`<img src="${IMG.oc}" alt="">`,'History']];
-function draw(){const a=document.getElementById('app'),sd=!['splash','onboard','login','reg'].includes(S.scr);a.className=sd?'ds':'';a.innerHTML=(sd?SIDE():'')+L[S.scr]()+(nav(S.scr)?`<nav aria-label="Main">${NAV.map(n=>`<button class="${n[0]==='scan'?'scan':''} ${S.scr===n[0]?'on':''}" data-go="${n[0]}"><span>${n[1]}</span>${n[0]==='scan'?'':n[2]}</button>`).join('')}</nav>`:'')+(S.scr==='splash'?'':'<div class="demo" style="position:absolute;top:0;left:0;right:0">Demo mode — not real data</div>');initCar()}
-function nxt(){S.stack=[];S.scr=ld('fm_auth')?'home':ld('fm_seen')?'login':'onboard';draw()}
-function go(s){if(S.scr==='onboard')sv('fm_seen','1');if(s==='splash'){sv('fm_auth',null);S.stack=[];S.scr='splash';draw();setTimeout(nxt,900);return}if(!['splash'].includes(S.scr))S.stack.push(S.scr);S.scr=s;draw()}
-const $=i=>document.getElementById(i),err=m=>{$('er').textContent=m};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-back],[data-act],[data-cat]');if(!t)return;
+function draw(){const a=document.getElementById('app'),sd=!['splash','onboard','login','reg'].includes(S.scr);a.className=sd?'ds':'';a.innerHTML=(sd?SIDE():'')+L[S.scr]()+(nav(S.scr)?`<nav aria-label="Main">${NAV.map(n=>`<button class="${n[0]==='scan'?'scan':''} ${S.scr===n[0]?'on':''}" data-go="${n[0]}"><span>${n[1]}</span>${n[0]==='scan'?'':n[2]}</button>`).join('')}</nav>`:'')+(S.scr==='splash'?'':`<div class="demo" style="position:absolute;top:0;left:0;right:0">${ld('fm_token')?'Backend connected · split and flat previews only':'Demo mode — not real data'}</div>`);initCar()}
+async function nxt(){
+ S.stack=[];
+ if(ld('fm_token')){
+  S.scr='home';draw();
+  try{CURRENT_USER=await FM_API.me();sv('fm_user',JSON.stringify(CURRENT_USER));await loadBackendExpenses();draw()}
+  catch(e){sv('fm_token',null);sv('fm_auth',null);sv('fm_user',null);CURRENT_USER=null;S.scr='login';draw();err('Session expired. Please log in again.')}
+ }else{S.scr=ld('fm_seen')?'login':'onboard';draw()}
+}
+function go(s){if(S.scr==='onboard')sv('fm_seen','1');if(s==='splash'){sv('fm_auth',null);sv('fm_token',null);sv('fm_user',null);CURRENT_USER=null;S.ex=[];S.stack=[];S.scr='splash';draw();setTimeout(nxt,900);return}if(!['splash'].includes(S.scr))S.stack.push(S.scr);S.scr=s;draw()}
+const $=i=>document.getElementById(i),err=m=>{if($('er'))$('er').textContent=m};
+let CURRENT_USER=null;
+function mapBackendExpense(item, fallbackDate=iso(new Date())){
+ const date=String(item.date||item.created_at||fallbackDate).slice(0,10);
+ const payerId=Number(item.paid_by);
+ const paidBy=CURRENT_USER&&payerId===Number(CURRENT_USER.id)?'You':`User ${payerId}`;
+ // The API currently stores no split shares. Keep this row explicitly as an unsplit preview.
+ const shares=paidBy==='You'?[Number(item.amount),0,0,0]:[0,0,0,0];
+ return [item.title,item.category,Number(item.amount),paidBy,fmt(date),date,shares];
+}
+async function loadBackendExpenses(){
+ const rows=await FM_API.expenses();
+ S.ex=rows.map(item=>mapBackendExpense(item));
+}
+async function finishLogin(token){
+ sv('fm_token',token);
+ sv('fm_auth','1');
+ CURRENT_USER=await FM_API.me();
+ sv('fm_user',JSON.stringify(CURRENT_USER));
+ await loadBackendExpenses();
+ S.stack=[];S.scr='home';draw();
+}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-go],[data-back],[data-act],[data-cat]');if(!t)return;
 if(t.dataset.go){if(t.dataset.i!==undefined)S.tx=+t.dataset.i;return go(t.dataset.go)}
 if(t.hasAttribute('data-back')){S.scr=S.stack.pop()||'home';return draw()}
 if(t.dataset.cat){S.cat=t.dataset.cat;return draw()}
 const a=t.dataset.act,ok=m=>/\S+@\S+\.\S+/.test(m);
-// TODO(backend): POST /api/auth/login, store the returned token. Remove the fm_auth demo flag.
-if(a==='login'){if(!ok($('em').value)||$('pw').value.length<6)return err('Enter valid email and 6+ char password.');sv('fm_auth','1');S.stack=[];S.scr='home';draw()}
-// TODO(backend): POST /api/auth/register (see docs/API_CONTRACT.md).
-if(a==='reg'){if(!$('n').value.trim())return err('Full name required.');if(!ok($('em').value))return err('Enter a valid email.');if($('pw').value.length<6)return err('Password needs 6+ characters.');if($('pw').value!==$('pw2').value)return err('Passwords do not match.');sv('fm_auth','1');S.scr='home';draw()}
+if(a==='login'){
+ const email=$('em').value.trim(),password=$('pw').value;
+ if(!ok(email)||password.length<8)return err('Enter a valid email and password (at least 8 characters).');
+ t.disabled=true;t.textContent='Logging in...';
+ try{const result=await FM_API.login({email,password});await finishLogin(result.access_token)}
+ catch(error){err(error.message||'Login failed. Please try again.');t.disabled=false;t.textContent='Log In'}
+}
+if(a==='reg'){
+ const name=$('n').value.trim(),email=$('em').value.trim(),password=$('pw').value;
+ if(!name)return err('Full name required.');if(!ok(email))return err('Enter a valid email.');if(password.length<8)return err('Password needs at least 8 characters.');if(password!==$('pw2').value)return err('Passwords do not match.');
+ t.disabled=true;t.textContent='Creating account...';
+ try{await FM_API.register({name,email,password});const result=await FM_API.login({email,password});await finishLogin(result.access_token)}
+ catch(error){err(error.message||'Registration failed. Please try again.');t.disabled=false;t.textContent='Sign Up'}
+}
 // TODO(backend): POST /api/flats.
 if(a==='flat'){const n=$('fn').value.trim();if(!n)return err('Flat name is required.');S.flats.push([n,1]);S.scr='flats';draw()}
 if(a==='addmate')alert('Add Flatmate form needs backend invite flow (demo).');
 if(a==='next'){const n=$('en').value.trim(),am=+$('ea').value;if(!n||!(am>0))return err('Enter a name and amount above 0.');S.draft={n,a:am,c:$('ec').value,p:$('ep').value,d:$('ed').value};S.stack.push('add');S.scr='split';draw()}
-// TODO(backend): POST /api/flats/:id/expenses with the shares array. Server calculates the final split.
-if(a==='save'){if(!S.sel.some(Boolean))return err('Select at least one flatmate.');if(S.mode==='custom'&&Math.abs(S.sel.reduce((s,v,i)=>s+(v?+S.cu[i]||0:0),0)-S.draft.a)>.01)return err('Custom shares must add up to the total.');const d=S.draft,v=d.d||iso(new Date()),ix=S.sel.map((x,i)=>x?i:-1).filter(i=>i>=0);S.ex.unshift([d.n,d.c,d.a,d.p,fmt(v),v,PPL.map((_,i)=>!ix.includes(i)?0:S.mode==='custom'?+(S.cu[i]||0):+(d.a/ix.length).toFixed(2))]);S.stack=[];S.scr='history';S.cat='All';draw()}
+if(a==='save'){
+ if(!S.sel.some(Boolean))return err('Select at least one flatmate.');
+ if(S.mode==='custom'&&Math.abs(S.sel.reduce((s,v,i)=>s+(v?+S.cu[i]||0:0),0)-S.draft.a)>.01)return err('Custom shares must add up to the total.');
+ if(!CURRENT_USER)return err('Please log in again before saving an expense.');
+ const d=S.draft,v=d.d||iso(new Date());
+ t.disabled=true;t.textContent='Saving...';
+ try{
+  const saved=await FM_API.addExpense({title:d.n,amount:d.a,category:d.c,paid_by:Number(CURRENT_USER.id)});
+  const mapped=mapBackendExpense(saved,v);S.ex.unshift(mapped);
+  S.stack=[];S.scr='history';S.cat='All';draw();
+ }catch(error){err(error.message||'Could not save expense. Please try again.');t.disabled=false;t.textContent='Save Expense'}
+}
 if(a==='eye'){const i=$(t.dataset.t||'pw'),h=i.type==='password';i.type=h?'text':'password';t.setAttribute('aria-label',h?'Hide password':'Show password')}if(a==='google')err('Google sign-in needs the backend. Not available in demo.');if(a==='forgot')err('Password recovery needs the backend. Not available in demo.');if(a==='eq'){S.mode='equal';draw()}if(a==='cust'){S.mode='custom';draw()}
 if(a==='theme'){sv('fm_theme',t.dataset.v);applyTheme();draw()}
 if(a==='bud'){sv('fm_budget',$('bud').value||null);draw()}
